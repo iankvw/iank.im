@@ -1,18 +1,21 @@
 // 주차별 과제 목록 데이터
 const assignments = [
-    { name: "3주차_과제", url: "https://iank.im/archivefiles/javascript/0918/bargain.html" },
+    { name: "3주차_과제", url: "/archivefiles/javascript/0918/bargain.html" },
     { name: "4주차_tr", url: "./4week_tr.html" },
     { name: "5주차_If문과제", url: "./5week_if.html" },
     { name: "5주차_switch문과제", url: "./5week_switch.html" },
-    { name: "6주차_for문과제", url: "https://iank.im/archivefiles/javascript/1016/6week_for_hw.html" },
+    { name: "6주차_for문과제", url: "/archivefiles/javascript/1016/6week_for_hw.html" },
     { name: "7주차_alert", url: "./7week_alert.html" },
     { name: "7주차_menu", url: "./7week_menu.html" },
-    { name: "9주차_clock", url: "https://iank.im/archivefiles/javascript/9week_hw_st/clock.html" },
-    { name: "9주차_slider", url: "https://iank.im/archivefiles/javascript/9week_hw_st/slider.html" },
+    { name: "9주차_clock", url: "/archivefiles/javascript/9week_hw_st/clock.html" },
+    { name: "9주차_slider", url: "/archivefiles/javascript/9week_hw_st/slider.html" },
     { name: "10주차_기념일계산", url: "./date_hw.html" },
-    { name: "11주차_array", url: "https://iank.im/archivefiles/javascript/11week_hw/array_hw.html" },
-    { name: "11주차_교재", url: "https://iank.im/archivefiles/javascript/11week_st/book6.html" },
-    { name: "12주차_try_catch", url: "./try_hw.html" }
+    { name: "11주차_array", url: "/archivefiles/javascript/11week_hw/array_hw.html" },
+    { name: "11주차_교재", url: "/archivefiles/javascript/11week_st/book6.html" },
+    { name: "12주차_try_catch", url: "./try_hw.html" },
+    { name: "13주차_event", url: "./13_event.html" },
+    { name: "14주차_과제1", url: "./14week_hw1.html" },
+    { name: "14주차_과제2", url: "./14week_hw2_showBig.html" }
 ];
 
 // 과제 개수 및 주차 문구 통합 설정 (과제 추가 시 여기만 수정하거나 null로 두면 자동 반영)

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김이언의홈페이지 | 13주차 EVENT 마우스 이미지 확대 실습</title>
+    <!-- index_java / try_hw와 통일된 디스플레이 한글 웹폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Noto+Sans+KR:wght@700;900&display=swap" rel="stylesheet">
+    <!-- 분리된 전용 스타일시트 및 스크립트 -->
+    <link rel="stylesheet" href="./css/13_event.css">
+    <script src="./js/13_event.js" defer></script>
+</head>
+
+<body>
+    <!-- 고정 배경, 회전 광선, 투명 폭죽, 배경 별가루 캔버스 레이어 -->
+    <div class="royal-bg-layer" aria-hidden="true">
+        <img src="./img/bg_pachinko_palace.png" class="bg-palace" alt="">
+        <div class="bg-sunburst"></div>
+        <img src="./img/fx_fireworks_glow.png?v=2" class="bg-fireworks fw-left" alt="" data-parallax="0.02">
+        <img src="./img/fx_fireworks_glow.png?v=2" class="bg-fireworks fw-right" alt="" data-parallax="-0.02">
+        <div class="bg-vignette"></div>
+        <canvas id="bg-particles"></canvas>
+    </div>
+
+    <!-- 상단 속보 무지개 전광판 티커 -->
+    <div class="top-marquee-bar" aria-hidden="true">
+        <div class="marquee-track">
+            <span>★ 긴급속보 ★ 13주차 이벤트(EVENT) Q12-3 마우스 이미지 크기 변경 초거대 진화!!</span>
+            <span>★ 사과 이미지에 마우스를 올리면 onmouseenter → bigImage(this)로 128px × 128px 2배 확대!! ★</span>
+            <span>★ 마우스를 내리면 onmouseleave → smallImage(this)로 64px × 64px 원래 크기 복원!! ★</span>
+            <span>★ 황금 고블린과 함께하는 DOM 마우스 이벤트 마스터!! ★ F5 누르면 기록이 초기화됩니다!! ★</span>
+            <span>★ 긴급속보 ★ 13주차 이벤트(EVENT) Q12-3 마우스 이미지 크기 변경 초거대 진화!!</span>
+            <span>★ 사과 이미지에 마우스를 올리면 onmouseenter → bigImage(this)로 128px × 128px 2배 확대!! ★</span>
+        </div>
+    </div>
+
+    <!-- 상단 앱 바 -->
+    <header class="top-app-bar">
+        <div class="top-bar-left">
+            <a href="./index_java.html" class="top-action-btn home-btn">← 메인 포털로</a>
+            <div class="official-pill">
+                <span class="pill-crown">👑</span>
+                <span>13주차 이벤트 · Q12-3 EDITION</span>
+            </div>
+        </div>
+
+        <div class="top-center-badge" aria-hidden="true">
+            <span class="gold-text-sm">2026 초정밀 DOM 마우스 이벤트 시스템</span>
+        </div>
+
+        <div class="button-wrapper">
+            <span id="event-count-pill" class="count-pill">🖱️ 이벤트: 0회</span>
+            <button type="button" id="reset-log-btn" class="top-action-btn danger-btn">🧹 기록 초기화</button>
+        </div>
+    </header>
+
+    <!-- PC 전체 화면 3열 역동적 스테이지 -->
+    <main class="royal-stage">
+        <!-- 1열: 좌측 날개 (마우스 이벤트 규칙 + 황금 고블린 왕) -->
+        <aside class="royal-left-wing">
+            <div class="left-crest-header">
+                <img src="./img/goddess_crown_left.png" class="wing-sprite sprite-goddess-left" alt="황금 왕관 여신" data-parallax="0.03">
+                <img src="./img/gold_trophy_badge.png" class="wing-sprite sprite-trophy" alt="이벤트 대상 트로피" data-parallax="-0.02">
+
+                <div class="wing-title-wrap">
+                    <span class="wing-title-gold">마우스 이벤트 마스터</span>
+                </div>
+
+                <div class="winged-ribbon-wrap">
+                    <img src="./img/gold_wings_accent.svg" class="wings-bg-deco" alt="" aria-hidden="true">
+                    <div class="drawer-ribbon-banner">
+                        <span>★ Q12-3 핵심 이벤트 규칙 ★</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="royal-baroque-box rules-card">
+                <div class="rules-header">⚡ 실시간 마우스 이벤트 감지 ⚡</div>
+                <ul class="rules-list">
+                    <li><span class="chk-circle">✔</span> <code>onmouseenter</code> → <strong>bigImage(this) 호출!</strong></li>
+                    <li><span class="chk-circle">✔</span> <code>onmouseleave</code> → <strong>smallImage(this) 호출!</strong></li>
+                    <li><span class="chk-circle">✔</span> 매개변수 <code>x</code> → <strong>this(img 요소) 전달!</strong></li>
+                    <li><span class="chk-circle">✔</span> 확대 시 → <strong>128px + 코인 폭발!!</strong></li>
+                </ul>
+            </div>
+
+            <div class="trapezoid-notice-plaque">
+                <ul class="mini-check-list">
+                    <li><span class="chk">✔</span> onmouseenter는 자식 요소로 이동해도 중복 발동 안 함!</li>
+                    <li><span class="chk">✔</span> onmouseleave는 영역 밖으로 나갈 때 1회 발동!</li>
+                    <li><span class="chk">✔</span> 고정 높이 무대라 확대 시 레이아웃 흔들림 0%!</li>
+                </ul>
+            </div>
+
+            <div class="goblin-king-wrap">
+                <img src="./img/goblin_king_left.png" class="sprite-goblin-left" alt="황금 고블린 왕" data-parallax="0.04">
+                <span class="comic-sticker sticker-gold goblin-bubble">마우스 올리면 2배 확대!!</span>
+                <span class="comic-sticker sticker-lime goblin-bubble-2">내리면 64px로 복귀!!</span>
+            </div>
+        </aside>
+
+        <!-- 2열: 중앙 메인 Q12-3 스테이지 -->
+        <section class="royal-center">
+            <!-- 상단 왕관 + 수호 사자/백호 + 투명 마법 오라 -->
+            <div class="hero-crest-assembly">
+                <img src="./img/fx_crystal_aura.png?v=2" class="center-aura" alt="" aria-hidden="true">
+                <img src="./img/roaring_lion_gold.png" class="crest-guardian lion-left" alt="포효하는 황금 사자" data-parallax="-0.03">
+                <img src="./img/crown_laurel_crest.png" class="crest-crown-main" alt="황금 왕관 엠블럼" data-parallax="0.02">
+                <img src="./img/roaring_tiger_white.png" class="crest-guardian tiger-right" alt="포효하는 백호" data-parallax="0.03">
+
+                <span class="comic-sticker sticker-cyan hero-sticker-1">bigImage(x) !! ⭐</span>
+                <span class="comic-sticker sticker-yellow hero-sticker-2">smallImage(x) !!</span>
+                <span class="comic-sticker sticker-red hero-sticker-3">128px × 128px!!</span>
+                <span class="comic-sticker sticker-lime hero-sticker-4">64px × 64px 복원!</span>
+            </div>
+
+            <div class="winged-ribbon-wrap center-ribbon-wings">
+                <img src="./img/gold_wings_accent.svg" class="wings-bg-deco wings-wide" alt="" aria-hidden="true">
+                <div class="gold-ruby-ribbon">
+                    <span>★ 13주차 이벤트(EVENT) Q12-3 초거대 실습 ★</span>
+                </div>
+            </div>
+
+            <div class="container royal-baroque-box">
+                <h1>🍎 마우스 이벤트 이미지 확대기</h1>
+                <p class="lead-copy">사과 이미지에 마우스를 올리면 <strong>128×128</strong>로 커지고, 내리면 <strong>64×64</strong>로 돌아옵니다!</p>
+
+                <!-- 사과 무대 + 양옆 치비 마스코트 -->
+                <div class="stage-arena">
+                    <img src="./img/chibi_robot_hype.png" class="mascot-chibi chibi-left" alt="메가폰 AI 로봇 마스코트" data-parallax="-0.03">
+
+                    <div class="apple-console-box">
+                        <div class="apple-glow-frame">
+                            <div class="apple-stage">
+                                <img id="apple-img"
+                                     onmouseenter="bigImage(this)"
+                                     onmouseleave="smallImage(this)"
+                                     src="data:image/jpeg;base64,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"
+                                     width="64"
+                                     height="64"
+                                     alt="사과 이미지">
+                            </div>
+                        </div>
+                        <div class="input-obvious-tips">
+                            <span class="tip-pill">🖱️ 마우스를 사과 위에 올려서 bigImage(this) 실행!</span>
+                            <span class="tip-pill">💨 마우스를 밖으로 빼서 smallImage(this) 실행!</span>
+                        </div>
+                    </div>
+
+                    <img src="./img/chibi_goblin_bunny.png" class="mascot-chibi chibi-right" alt="황금 고블린 요정 마스코트" data-parallax="0.03">
+                </div>
+
+                <!-- 실시간 이벤트 메시지 출력 배너 -->
+                <p id="message" role="status" aria-live="polite"></p>
+
+                <!-- 실시간 이벤트 & 크기 텔레메트리 -->
+                <div class="status-telemetry-grid" aria-live="polite">
+                    <div class="telemetry-pill" id="event-pill">
+                        <span class="telemetry-label">현재 이벤트</span>
+                        <span class="telemetry-value" id="event-status">대기 중</span>
+                    </div>
+                    <div class="telemetry-pill" id="size-pill">
+                        <span class="telemetry-label">현재 크기</span>
+                        <span class="telemetry-value" id="size-status">64px × 64px</span>
+                    </div>
+                </div>
+
+                <h3 class="section-ribbon code-ribbon">Q12-3 완성 코드 (빈 칸 채우기: x)</h3>
+                <pre class="code-showcase"><code>&lt;img onmouseenter="bigImage(this)" onmouseleave="smallImage(this)" src="apple.jpg" width="64" height="64"&gt;
+function bigImage(<span class="hl-blank">x</span>)   { x.style.width = "128px"; x.style.height = "128px"; }
+function smallImage(<span class="hl-blank">x</span>) { x.style.width = "64px";  x.style.height = "64px";  }</code></pre>
+
+                <h3 class="section-ribbon log-ribbon">최근 마우스 이벤트 로그</h3>
+                <ul id="event-log"></ul>
+            </div>
+        </section>
+
+        <!-- 3열: 우측 날개 (카르투슈 메달 + 체험 가이드 + 코믹 스티커) -->
+        <aside class="royal-right-wing">
+            <div class="right-top-showcase">
+                <img src="./img/goddess_crown_left.png" class="wing-sprite sprite-goddess-right" alt="축복의 여신" data-parallax="-0.025">
+                <div class="super-seal-badge">
+                    <div class="seal-inner">
+                        <span class="seal-sub">13WEEK EVENT</span>
+                        <strong class="seal-main">100%<br>Q12-3</strong>
+                        <span class="seal-foot">MOUSE MASTER</span>
+                    </div>
+                </div>
+                <span class="comic-sticker sticker-cyan right-top-sticker">빈 칸 정답은 x !!</span>
+            </div>
+
+            <div class="cartouche-stage">
+                <img src="./img/royal_cartouche_crest.svg" class="cartouche-bg-svg" alt="" aria-hidden="true">
+                <img src="./img/goblin_treasure_right.png" class="sprite-goblin-right" alt="보물상자 황금 고블린" data-parallax="-0.04">
+                <div class="quote-burst-card">
+                    “단 두 줄의 <code>style</code> 변경으로<br><strong>웹페이지가 살아 움직입니다!</strong>”
+                </div>
+            </div>
+
+            <div class="angled-guide-plaque">
+                <div class="guide-title">⚡ 마우스 이벤트 체험 가이드 ⚡</div>
+                <ol class="guide-steps">
+                    <li>① 사과 그림에 마우스를 올려 <strong>128px 확대</strong> 확인!</li>
+                    <li>② 마우스를 밖으로 내려 <strong>64px 복원</strong> 확인!</li>
+                    <li>③ 상단 <strong>🧹 기록 초기화</strong> 버튼으로 다시 시작!</li>
+                </ol>
+            </div>
+
+            <div class="sticker-cluster">
+                <span class="comic-sticker sticker-yellow tilt-left">onmouseenter 발동!!</span>
+                <span class="comic-sticker sticker-pink tilt-right">this가 곧 x다!!</span>
+                <span class="comic-sticker sticker-cyan tilt-left">128px × 128px 점프!!</span>
+                <span class="comic-sticker sticker-lime tilt-right">onmouseleave 복귀!!</span>
+                <span class="comic-sticker sticker-red tilt-left">황금 사과 잭팟!!</span>
+                <span class="comic-sticker sticker-gold tilt-right">13주차 A+ 완성!!</span>
+            </div>
+        </aside>
+    </main>
+
+    <!-- 페이지 하단 명판 푸터 -->
+    <footer class="winged-footer-wrap">
+        <img src="./img/gold_wings_accent.svg" class="wings-bg-deco wings-footer" alt="" aria-hidden="true">
+        <div class="footer-box">
+            <div class="footer-nameplate">
+                <span>자바스크립트 13주차 과제 (event)</span>
+                <span>|</span>
+                <span>202214038 김이언</span>
+            </div>
+            <div class="footer-sub-badges">
+                <span>✔ onmouseenter · onmouseleave 완비</span>
+                <span>✔ 64px ↔ 128px 실시간 전환</span>
+                <span>✔ 황금 고블린 &amp; 로열 골드 에디션</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 최상단(z-index: 1200) 잭팟 코인·폭죽 버스트 캔버스 -->
+    <canvas id="fx-burst-canvas" aria-hidden="true"></canvas>
+</body>
+
+</html>

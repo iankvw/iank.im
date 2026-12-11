@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+   <p id="p1"></p>
+   <script>
+    document.getElementById("p1").innerHTML='개발자';
+   </script>
+
+<script>
+    window.onload = function(){
+        let element = document.createElement("h1");
+        let text = document.createTextNode("자바스크립트");
+        element.appendChild(text);
+        document.body.appendChild(element);
+    }
+</script>
+
+</body>
+</html>

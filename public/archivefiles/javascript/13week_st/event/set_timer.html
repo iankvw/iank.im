@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+</head>
+<body>
+<button onclick="setTimeout(func1, 2000)">2초 후 실행</button> 
+<script>
+function func1() {
+  alert("안녕하세요1.");
+}
+</script>   
+<hr>
+<button onclick="execFunc = setTimeout(func2, 3000)">3초 후 실행</button> 
+<button onclick="clearTimeout(execFunc)">실행 중지</button> 
+<script>
+function func2() {
+  alert("안녕하세요2.");
+}
+</script>   
+<hr>
+<p id="show"></p>
+<button onclick="clearInterval(execTimer)">타이머 중지 </button> 
+<script> 
+    let execTimer = setInterval(func3, 1000);
+
+    function func3() {
+        const d = new Date();
+        document.getElementById("show").innerHTML = d;
+    }    
+</script> 
+</body>
+</html>

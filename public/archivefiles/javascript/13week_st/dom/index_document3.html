@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!-- links 프로퍼티로 링크 요소의 갯수-->
+<ul>
+    <li><a href="https://www.naver.com">네이버</a></li>
+    <li><a href="https://www.daum.net">다음</a></li>
+    <li><a href="https://www.google.com">구글</a></li>
+    <li><a href="https://www.google.com">구글</a></li>
+</ul>
+<p id="show1"></p>
+<script>
+    const x = document.links.length;
+    
+    document.getElementById("show1").innerHTML = "링크 수:" + x;
+</script>
+<p id="show2"></p>
+<script>
+    const link = document.links;   
+    let text = "";
+    for (let i=0; i<link.length; i++)
+        text += link[i].href + "<br>";    
+    document.getElementById("show2").innerHTML = text;
+</script>
+</body>
+</html>

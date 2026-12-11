@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <form name="form1"  method="post" onsubmit="return validateForm()">
+        아이디: <input type="text" name="id"><br>
+        비밀번호: <input type="password" name="pass"><br>
+        <input type="submit" value="확인">
+    </form>
+    <script>
+        function validateForm() {
+            if (document.forms["form1"]["id"].value == "") {
+              alert("아이디를 입력하세요!");
+            }
+            if (document.forms["form1"]["pass"].value == "") {
+              alert("비밀번호를 입력하세요!");
+            }
+        }
+    </script> -->
+
+<form name="form1" method="post" onsubmit="return validateForm()">
+    아이디: <input type="text" name="id"><br>
+    비밀번호: <input type="password" name="pass"><br>
+    <input type="submit" value="확인">
+  </form>
+  <script>
+    function validateForm() {
+      if (document.form1.id.value == "") {
+        alert("아이디를 입력하세요!");
+      }
+      if (document.form1.pass.value == "") {
+        alert("비밀번호를 입력하세요!");
+      }
+    }
+    </script>
+    <input id="num">
+    <button type="button" onclick="myFunction()">확인</button>
+    <p id="show"></p>
+    <script>
+        function myFunction() {
+          let x = document.getElementById("num").value;
+          let text;
+          if (isNaN(x) || x < 1 || x > 10) {
+            document.getElementById("show").innerHTML = "1~10 숫자를 입력해주세요!";
+          } else {
+            document.getElementById("show").innerHTML = "입력 OK!";
+          }
+        }
+    </script>
+</body>
+</html>

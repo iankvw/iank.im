@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김이언의홈페이지 | 14주차 과제1 ES6 CLASS 자동차 쇼룸</title>
+    <!-- index_java / try_hw / 13_event와 통일된 디스플레이 한글 웹폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Noto+Sans+KR:wght@700;900&display=swap" rel="stylesheet">
+    <!-- 전용 스타일시트 및 스크립트 -->
+    <link rel="stylesheet" href="./css/14week_hw1.css">
+    <script src="./js/14weeks_hw1_Class.js" defer></script>
+</head>
+
+<body>
+    <!-- 고정 배경, 회전 광선, 투명 폭죽, 배경 별가루 캔버스 레이어 -->
+    <div class="royal-bg-layer" aria-hidden="true">
+        <img src="./img/bg_pachinko_palace.png" class="bg-palace" alt="">
+        <div class="bg-sunburst"></div>
+        <img src="./img/fx_fireworks_glow.png?v=2" class="bg-fireworks fw-left" alt="" data-parallax="0.02">
+        <img src="./img/fx_fireworks_glow.png?v=2" class="bg-fireworks fw-right" alt="" data-parallax="-0.02">
+        <div class="bg-vignette"></div>
+        <canvas id="bg-particles"></canvas>
+    </div>
+
+    <!-- 상단 속보 무지개 전광판 티커 -->
+    <div class="top-marquee-bar" aria-hidden="true">
+        <div class="marquee-track">
+            <span>★ 긴급속보 ★ 14주차 과제1 ES6 CLASS 대한민국 자동차 쇼룸 초거대 진화!!</span>
+            <span>★ [현대] Sedan.drive() · [기아] Suv.offroad() · [제네시스] LuxuryCar.cruise() 버튼 3종 즉시 실행!! ★</span>
+            <span>★ Country → Brand → Car 상속 계층과 map() 인스턴스 변환 100% 완비!! ★</span>
+            <span>★ 황금 고블린과 함께하는 객체지향 자바스크립트 마스터!! ★ F5 누르면 실행 기록이 초기화됩니다!! ★</span>
+            <span>★ 긴급속보 ★ 14주차 과제1 ES6 CLASS 대한민국 자동차 쇼룸 초거대 진화!!</span>
+            <span>★ [현대] Sedan.drive() · [기아] Suv.offroad() · [제네시스] LuxuryCar.cruise() 버튼 3종 즉시 실행!! ★</span>
+        </div>
+    </div>
+
+    <!-- 상단 앱 바 -->
+    <header class="top-app-bar">
+        <div class="top-bar-left">
+            <a href="./index_java.html" class="top-action-btn home-btn">← 메인 포털로</a>
+            <div class="official-pill">
+                <span class="pill-crown">👑</span>
+                <span>14주차 CLASS · CAR BRAND EDITION</span>
+            </div>
+        </div>
+
+        <div class="top-center-badge" aria-hidden="true">
+            <span class="gold-text-sm">2026 초거대 ES6 CLASS 자동차 쇼룸 시스템</span>
+        </div>
+
+        <div class="button-wrapper">
+            <span id="run-count-pill" class="count-pill">🚗 실행: 0회</span>
+            <button type="button" id="reset-log-btn" class="top-action-btn danger-btn">🧹 기록 초기화</button>
+        </div>
+    </header>
+
+    <!-- PC 전체 화면 3열 역동적 스테이지 -->
+    <main class="royal-stage">
+        <!-- 1열: 좌측 날개 (CLASS 계층 설계 규칙 + 황금 고블린 왕) -->
+        <aside class="royal-left-wing">
+            <div class="left-crest-header">
+                <img src="./img/goddess_crown_left.png" class="wing-sprite sprite-goddess-left" alt="황금 왕관 여신" data-parallax="0.03">
+                <img src="./img/gold_trophy_badge.png" class="wing-sprite sprite-trophy" alt="CLASS 과제 대상 트로피" data-parallax="-0.02">
+
+                <div class="wing-title-wrap">
+                    <span class="wing-title-gold">ES6 CLASS 상속 마스터</span>
+                </div>
+
+                <div class="winged-ribbon-wrap">
+                    <img src="./img/gold_wings_accent.svg" class="wings-bg-deco" alt="" aria-hidden="true">
+                    <div class="drawer-ribbon-banner">
+                        <span>★ CLASS 계층 설계 규칙 ★</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="royal-baroque-box rules-card">
+                <div class="rules-header">⚡ Country → Brand → Car 구조 ⚡</div>
+                <ul class="rules-list">
+                    <li><span class="chk-circle">✔</span> <code>Country</code> → <strong>name · brands 리스트</strong></li>
+                    <li><span class="chk-circle">✔</span> <code>Brand</code> → <strong>name · cars 리스트</strong></li>
+                    <li><span class="chk-circle">✔</span> <code>Sedan extends Car</code> → <strong>drive()</strong></li>
+                    <li><span class="chk-circle">✔</span> <code>Suv extends Car</code> → <strong>offroad()</strong></li>
+                    <li><span class="chk-circle">✔</span> <code>LuxuryCar extends Car</code> → <strong>cruise()</strong></li>
+                </ul>
+            </div>
+
+            <div class="trapezoid-notice-plaque">
+                <ul class="mini-check-list">
+                    <li><span class="chk">✔</span> map()으로 원시 배열을 클래스 인스턴스로 즉시 변환!</li>
+                    <li><span class="chk">✔</span> 브랜드 버튼 클릭 시 소속 차량 전체 메소드 동시 실행!</li>
+                    <li><span class="chk">✔</span> 개별 차량 카드에서 단독 시승 버튼 추가 실행 가능!</li>
+                </ul>
+            </div>
+
+            <div class="goblin-king-wrap">
+                <img src="./img/goblin_king_left.png" class="sprite-goblin-left" alt="황금 고블린 왕" data-parallax="0.04">
+                <span class="comic-sticker sticker-gold goblin-bubble">버튼 3개 클릭 시 시승!!</span>
+                <span class="comic-sticker sticker-lime goblin-bubble-2">상속 + map() 완벽 구현!!</span>
+            </div>
+        </aside>
+
+        <!-- 2열: 중앙 메인 14주차 과제1 스테이지 -->
+        <section class="royal-center">
+            <!-- 상단 왕관 + 수호 사자/백호 + 투명 마법 오라 -->
+            <div class="hero-crest-assembly">
+                <img src="./img/fx_crystal_aura.png?v=2" class="center-aura" alt="" aria-hidden="true">
+                <img src="./img/roaring_lion_gold.png" class="crest-guardian lion-left" alt="포효하는 황금 사자" data-parallax="-0.03">
+                <img src="./img/crown_laurel_crest.png" class="crest-crown-main" alt="황금 왕관 엠블럼" data-parallax="0.02">
+                <img src="./img/roaring_tiger_white.png" class="crest-guardian tiger-right" alt="포효하는 백호" data-parallax="0.03">
+
+                <span class="comic-sticker sticker-cyan hero-sticker-1">extends Car !! ⭐</span>
+                <span class="comic-sticker sticker-yellow hero-sticker-2">Sedan · drive() !!</span>
+                <span class="comic-sticker sticker-red hero-sticker-3">Suv · offroad() !!</span>
+                <span class="comic-sticker sticker-lime hero-sticker-4">LuxuryCar · cruise()!</span>
+            </div>
+
+            <div class="winged-ribbon-wrap center-ribbon-wings">
+                <img src="./img/gold_wings_accent.svg" class="wings-bg-deco wings-wide" alt="" aria-hidden="true">
+                <div class="gold-ruby-ribbon">
+                    <span>★ 14주차 과제1 · ES6 CLASS 자동차 브랜드 실행기 ★</span>
+                </div>
+            </div>
+
+            <div class="container royal-baroque-box">
+                <h1>🚗 대한민국 자동차 CLASS 쇼룸</h1>
+                <p class="lead-copy">
+                    아래 <strong>3개 브랜드 버튼(현대 · 기아 · 제네시스)</strong>을 클릭하면 <code>Country → Brand → Car</code> 인스턴스가 즉시 실행됩니다!
+                </p>
+
+                <!-- 3개 브랜드 버튼 콘솔 + 양옆 치비 마스코트 -->
+                <div class="stage-arena">
+                    <img src="./img/chibi_robot_hype.png" class="mascot-chibi chibi-left" alt="메가폰 AI 로봇 마스코트" data-parallax="-0.03">
+
+                    <div class="brand-console-box">
+                        <div class="brand-btn-grid" role="group" aria-label="자동차 브랜드 실행 버튼">
+                            <button type="button" id="btn-hyundai" class="brand-btn btn-hyundai" data-brand="hyundai">
+                                <span class="brand-btn-icon">🚙</span>
+                                <span class="brand-btn-title">현대 (HYUNDAI)</span>
+                                <span class="brand-btn-sub">Sedan · drive()</span>
+                            </button>
+                            <button type="button" id="btn-kia" class="brand-btn btn-kia" data-brand="kia">
+                                <span class="brand-btn-icon">🛻</span>
+                                <span class="brand-btn-title">기아 (KIA)</span>
+                                <span class="brand-btn-sub">Suv · offroad()</span>
+                            </button>
+                            <button type="button" id="btn-genesis" class="brand-btn btn-genesis" data-brand="genesis">
+                                <span class="brand-btn-icon">🏎️</span>
+                                <span class="brand-btn-title">제네시스 (GENESIS)</span>
+                                <span class="brand-btn-sub">LuxuryCar · cruise()</span>
+                            </button>
+                        </div>
+                        <div class="input-obvious-tips">
+                            <span class="tip-pill">🖱️ 원하는 브랜드 버튼을 클릭해 소속 차량 전체 주행 실행!</span>
+                            <span class="tip-pill">🔍 개발자 도구(F12) 콘솔에도 동일한 결과가 출력됩니다!</span>
+                        </div>
+                    </div>
+
+                    <img src="./img/chibi_goblin_bunny.png" class="mascot-chibi chibi-right" alt="황금 고블린 요정 마스코트" data-parallax="0.03">
+                </div>
+
+                <!-- 실시간 실행 상태 메시지 출력 배너 -->
+                <p id="message" role="status" aria-live="polite"></p>
+
+                <!-- 실시간 브랜드 & 메소드 텔레메트리 -->
+                <div class="status-telemetry-grid" aria-live="polite">
+                    <div class="telemetry-pill" id="brand-pill">
+                        <span class="telemetry-label">선택 국가 · 브랜드</span>
+                        <span class="telemetry-value" id="brand-status">대기 중</span>
+                    </div>
+                    <div class="telemetry-pill" id="method-pill">
+                        <span class="telemetry-label">호출 클래스 · 메소드</span>
+                        <span class="telemetry-value" id="method-status">버튼을 클릭하세요</span>
+                    </div>
+                </div>
+
+                <h3 class="section-ribbon">선택 브랜드 차량 실행 결과</h3>
+                <div id="car-result-grid" class="car-result-grid"></div>
+
+                <h3 class="section-ribbon code-ribbon">ES6 CLASS 상속 구조 (Country → Brand → Car)</h3>
+                <pre class="code-showcase"><code>class <span class="hl-blank">Country</span> { constructor(name, brands) { this.name = name; this.brands = brands; } }
+class <span class="hl-blank">Brand</span>   { constructor(name, cars)   { this.name = name; this.cars = cars; } }
+class <span class="hl-blank">Car</span>     { constructor(name, year)   { this.name = name; this.year = year; } }
+
+class <span class="hl-blank">Sedan</span>     extends Car { drive()   { return `${this.name}가 부드럽게 주행합니다.`; } }
+class <span class="hl-blank">Suv</span>       extends Car { offroad() { return `${this.name}가 오프로드를 달립니다.`; } }
+class <span class="hl-blank">LuxuryCar</span> extends Car { cruise()  { return `${this.name} 모델이 프리미엄 크루즈 주행을 합니다.`; } }</code></pre>
+
+                <h3 class="section-ribbon log-ribbon">최근 클래스 실행 로그</h3>
+                <ul id="run-log"></ul>
+            </div>
+        </section>
+
+        <!-- 3열: 우측 날개 (카르투슈 메달 + 체험 가이드 + 코믹 스티커) -->
+        <aside class="royal-right-wing">
+            <div class="right-top-showcase">
+                <img src="./img/goddess_crown_left.png" class="wing-sprite sprite-goddess-right" alt="축복의 여신" data-parallax="-0.025">
+                <div class="super-seal-badge">
+                    <div class="seal-inner">
+                        <span class="seal-sub">14WEEK HW1</span>
+                        <strong class="seal-main">100%<br>CLASS</strong>
+                        <span class="seal-foot">OOP MASTER</span>
+                    </div>
+                </div>
+                <span class="comic-sticker sticker-cyan right-top-sticker">버튼 3개 완벽 구동!!</span>
+            </div>
+
+            <div class="cartouche-stage">
+                <img src="./img/royal_cartouche_crest.svg" class="cartouche-bg-svg" alt="" aria-hidden="true">
+                <img src="./img/goblin_treasure_right.png" class="sprite-goblin-right" alt="보물상자 황금 고블린" data-parallax="-0.04">
+                <div class="quote-burst-card">
+                    “<code>Country</code> · <code>Brand</code> · <code>Car</code> 계층으로<br><strong>객체지향의 정점을 찍었습니다!</strong>”
+                </div>
+            </div>
+
+            <div class="angled-guide-plaque">
+                <div class="guide-title">⚡ 쇼룸 프로그램 체험 가이드 ⚡</div>
+                <ol class="guide-steps">
+                    <li>① <strong>현대</strong> 버튼 클릭 → <code>Sedan.drive()</code> 실행!</li>
+                    <li>② <strong>기아</strong> 버튼 클릭 → <code>Suv.offroad()</code> 실행!</li>
+                    <li>③ <strong>제네시스</strong> 버튼 클릭 → <code>LuxuryCar.cruise()</code> 실행!</li>
+                </ol>
+            </div>
+
+            <div class="sticker-cluster">
+                <span class="comic-sticker sticker-yellow tilt-left">현대 아반떼 주행!!</span>
+                <span class="comic-sticker sticker-pink tilt-right">기아 쏘렌토 오프로드!!</span>
+                <span class="comic-sticker sticker-cyan tilt-left">제네시스 G80 크루즈!!</span>
+                <span class="comic-sticker sticker-lime tilt-right">map() 인스턴스 변환!!</span>
+                <span class="comic-sticker sticker-red tilt-left">단독 시승도 가능!!</span>
+                <span class="comic-sticker sticker-gold tilt-right">14주차 A+ 완성!!</span>
+            </div>
+        </aside>
+    </main>
+
+    <!-- 페이지 하단 명판 푸터 -->
+    <footer class="winged-footer-wrap">
+        <img src="./img/gold_wings_accent.svg" class="wings-bg-deco wings-footer" alt="" aria-hidden="true">
+        <div class="footer-box">
+            <div class="footer-nameplate">
+                <span>자바스크립트 14주차 과제1 (class)</span>
+                <span>|</span>
+                <span>202214038 김이언</span>
+            </div>
+            <div class="footer-sub-badges">
+                <span>✔ Country · Brand · Car 완비</span>
+                <span>✔ 현대 · 기아 · 제네시스 버튼 3종</span>
+                <span>✔ 황금 고블린 &amp; 로열 골드 에디션</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 최상단(z-index: 1200) 잭팟 코인·폭죽 버스트 캔버스 -->
+    <canvas id="fx-burst-canvas" aria-hidden="true"></canvas>
+</body>
+
+</html>

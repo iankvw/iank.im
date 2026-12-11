@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+</head>
+<body>
+<button onclick="newWin1()">새 창 열기</button>
+
+<script>
+    function newWin1() {
+        window.open("https://www.skhu.ac.kr","_blank");
+    }
+</script>
+<button onclick="newWin2()">구글 새 창 열기</button>
+<script>
+    function newWin2() {
+        window.open("https://www.google.com", "_blank", 
+        "toolbar=yes,scrollbars=yes,resizable=yes,top=500,left=500,width=400,height=400");
+    }
+</script>
+<button onclick="newWin3()">새창 열기</button><br>
+<button onclick="closeWin()">창 닫기</button>
+
+<script>
+    function newWin3() {
+        window1 = window.open("https://www.skhu.ac.kr");
+    }
+    function closeWin() {
+        window1.close();
+    }
+</script>
+<p id="show"></p>
+<script> 
+    text = "";
+    text += "innerWidth: " + window.innerWidth + "px<br>";
+    text += "innerHeight: " + window.innerHeight + "px<br>";
+    text += "outerWidth: " + window.outerWidth + "px<br>";
+    text += "outerHeight: " + window.outerHeight + "px";
+    document.getElementById("show").innerHTML = text;
+</script>
+</body>
+</html>

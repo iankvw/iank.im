@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김이언의홈페이지 | 14주차 과제2 DOM 상품 갤러리 &amp; 상세보기</title>
+    <!-- index_java / try_hw / 13_event / 14week_hw1과 통일된 디스플레이 한글 웹폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Noto+Sans+KR:wght@700;900&display=swap" rel="stylesheet">
+    <!-- 전용 스타일시트 및 스크립트 -->
+    <link rel="stylesheet" href="./css/14week_hw2.css">
+    <script src="./js/14week_hw2_showBig.js" defer></script>
+</head>
+
+<body>
+    <!-- 고정 배경, 회전 광선, 투명 폭죽, 배경 별가루 캔버스 레이어 -->
+    <div class="royal-bg-layer" aria-hidden="true">
+        <img src="./img/bg_pachinko_palace.png" class="bg-palace" alt="">
+        <div class="bg-sunburst"></div>
+        <img src="./img/fx_fireworks_glow.png?v=2" class="bg-fireworks fw-left" alt="" data-parallax="0.02">
+        <img src="./img/fx_fireworks_glow.png?v=2" class="bg-fireworks fw-right" alt="" data-parallax="-0.02">
+        <div class="bg-vignette"></div>
+        <canvas id="bg-particles"></canvas>
+    </div>
+
+    <!-- 상단 속보 무지개 전광판 티커 -->
+    <div class="top-marquee-bar" aria-hidden="true">
+        <div class="marquee-track">
+            <span>★ 긴급속보 ★ 14주차 과제2 DOM showBig 에디오피아 게뎁 상품 갤러리 초거대 진화!!</span>
+            <span>★ 작은 그림(.small) 클릭 시 bigPic.setAttribute("src", newPic)로 큰 그림(#cup) 즉시 교체!! ★</span>
+            <span>★ [상세 설명 보기] 클릭 시 원산지 · 농장 · 풍미 상세 설명 간단 토글!! ★</span>
+            <span>★ 황금 고블린과 함께하는 DOM 속성 노드 마스터!! ★ F5 누르면 초기 상태로 복원됩니다!! ★</span>
+            <span>★ 긴급속보 ★ 14주차 과제2 DOM showBig 에디오피아 게뎁 상품 갤러리 초거대 진화!!</span>
+            <span>★ 작은 그림(.small) 클릭 시 bigPic.setAttribute("src", newPic)로 큰 그림(#cup) 즉시 교체!! ★</span>
+        </div>
+    </div>
+
+    <!-- 상단 앱 바 -->
+    <header class="top-app-bar">
+        <div class="top-bar-left">
+            <a href="./index_java.html" class="top-action-btn home-btn">← 메인 포털로</a>
+            <div class="official-pill">
+                <span class="pill-crown">👑</span>
+                <span>14주차 DOM · SHOWBIG EDITION</span>
+            </div>
+        </div>
+
+        <div class="top-center-badge" aria-hidden="true">
+            <span class="gold-text-sm">2026 초거대 DOM 상품 갤러리 · 상세보기 시스템</span>
+        </div>
+
+        <div class="button-wrapper">
+            <span id="action-count-pill" class="count-pill">🖼️ 동작: 0회</span>
+            <button type="button" id="reset-btn" class="top-action-btn danger-btn">🧹 초기화</button>
+        </div>
+    </header>
+
+    <!-- PC 전체 화면 3열 역동적 스테이지 -->
+    <main class="royal-stage">
+        <!-- 1열: 좌측 날개 (showBig 핵심 DOM 규칙 + 황금 고블린 왕) -->
+        <aside class="royal-left-wing">
+            <div class="left-crest-header">
+                <img src="./img/goddess_crown_left.png" class="wing-sprite sprite-goddess-left" alt="황금 왕관 여신" data-parallax="0.03">
+                <img src="./img/gold_trophy_badge.png" class="wing-sprite sprite-trophy" alt="DOM 과제 대상 트로피" data-parallax="-0.02">
+
+                <div class="wing-title-wrap">
+                    <span class="wing-title-gold">DOM 갤러리 마스터</span>
+                </div>
+
+                <div class="winged-ribbon-wrap">
+                    <img src="./img/gold_wings_accent.svg" class="wings-bg-deco" alt="" aria-hidden="true">
+                    <div class="drawer-ribbon-banner">
+                        <span>★ showBig 핵심 DOM 규칙 ★</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="royal-baroque-box rules-card">
+                <div class="rules-header">⚡ 실시간 DOM 제어 포인트 ⚡</div>
+                <ul class="rules-list">
+                    <li><span class="chk-circle">✔</span> <code>#cup</code> → <strong>큰 상품 이미지 대상</strong></li>
+                    <li><span class="chk-circle">✔</span> <code>.small</code> → <strong>작은 썸네일 3종 목록</strong></li>
+                    <li><span class="chk-circle">✔</span> <code>setAttribute("src")</code> → <strong>즉시 이미지 변경!</strong></li>
+                    <li><span class="chk-circle">✔</span> <code>#view</code> 클릭 → <strong>#detail 상세보기 토글!</strong></li>
+                </ul>
+            </div>
+
+            <div class="trapezoid-notice-plaque">
+                <ul class="mini-check-list">
+                    <li><span class="chk">✔</span> querySelectorAll(".small")로 모든 썸네일 이벤트 바인딩!</li>
+                    <li><span class="chk">✔</span> 상세 설명 보기 클릭 시 원산지·풍미 요약 즉시 표시!</li>
+                    <li><span class="chk">✔</span> 선택된 썸네일은 황금 네온 테두리로 실시간 강조!</li>
+                </ul>
+            </div>
+
+            <div class="goblin-king-wrap">
+                <img src="./img/goblin_king_left.png" class="sprite-goblin-left" alt="황금 고블린 왕" data-parallax="0.04">
+                <span class="comic-sticker sticker-gold goblin-bubble">작은 그림 클릭 → 큰 그림!!</span>
+                <span class="comic-sticker sticker-lime goblin-bubble-2">상세보기 클릭 → 내용 열림!!</span>
+            </div>
+        </aside>
+
+        <!-- 2열: 중앙 메인 14주차 과제2 스테이지 -->
+        <section class="royal-center">
+            <!-- 상단 왕관 + 수호 사자/백호 + 투명 마법 오라 -->
+            <div class="hero-crest-assembly">
+                <img src="./img/fx_crystal_aura.png?v=2" class="center-aura" alt="" aria-hidden="true">
+                <img src="./img/roaring_lion_gold.png" class="crest-guardian lion-left" alt="포효하는 황금 사자" data-parallax="-0.03">
+                <img src="./img/crown_laurel_crest.png" class="crest-crown-main" alt="황금 왕관 엠블럼" data-parallax="0.02">
+                <img src="./img/roaring_tiger_white.png" class="crest-guardian tiger-right" alt="포효하는 백호" data-parallax="0.03">
+
+                <span class="comic-sticker sticker-cyan hero-sticker-1">showBig(this) !! ⭐</span>
+                <span class="comic-sticker sticker-yellow hero-sticker-2">setAttribute("src") !!</span>
+                <span class="comic-sticker sticker-red hero-sticker-3">에디오피아 게뎁!!</span>
+                <span class="comic-sticker sticker-lime hero-sticker-4">#detail 상세보기 토글!</span>
+            </div>
+
+            <div class="winged-ribbon-wrap center-ribbon-wings">
+                <img src="./img/gold_wings_accent.svg" class="wings-bg-deco wings-wide" alt="" aria-hidden="true">
+                <div class="gold-ruby-ribbon">
+                    <span>★ 14주차 과제2 · 에디오피아 게뎁 DOM 갤러리 ★</span>
+                </div>
+            </div>
+
+            <div class="container royal-baroque-box">
+                <h1 id="heading">☕ 에디오피아 게뎁</h1>
+                <p class="lead-copy">
+                    아래 <strong>작은 그림(.small)</strong>을 클릭하면 큰 그림(<code>#cup</code>)이 바뀌고, <strong>[상세 설명 보기]</strong>를 누르면 상세 내용이 열립니다!
+                </p>
+
+                <!-- 상품 이미지 & 상세정보 콘솔 + 양옆 치비 마스코트 -->
+                <div class="stage-arena">
+                    <img src="./img/chibi_robot_hype.png" class="mascot-chibi chibi-left" alt="메가폰 AI 로봇 마스코트" data-parallax="-0.03">
+
+                    <div class="product-console-box">
+                        <div class="product-showcase-grid">
+                            <div id="prod-pic">
+                                <div class="cup-glow-frame">
+                                    <img src="./img/coffee-pink.jpg" alt="에디오피아 게뎁 · 핑크" id="cup" width="240" height="240">
+                                </div>
+                                <div id="small-pic" role="group" aria-label="커피 색상 작은 이미지 선택">
+                                    <img src="./img/coffee-pink.jpg" alt="에디오피아 게뎁 · 핑크" data-label="에디오피아 게뎁 · 핑크" class="small is-selected">
+                                    <img src="./img/coffee-blue.jpg" alt="에디오피아 게뎁 · 블루" data-label="에디오피아 게뎁 · 블루" class="small">
+                                    <img src="./img/coffee-gray.jpg" alt="에디오피아 게뎁 · 그레이" data-label="에디오피아 게뎁 · 그레이" class="small">
+                                </div>
+                            </div>
+
+                            <div id="desc">
+                                <ul class="prod-info-list">
+                                    <li><span class="info-k">상품명</span> <span class="info-v">에디오피아 게뎁</span></li>
+                                    <li class="bluetext"><span class="info-k">판매가</span> <span class="info-v">9,000원</span></li>
+                                    <li><span class="info-k">배송비</span> <span class="info-v">3,000원<br>(50,000원 이상 구매 시 무료)</span></li>
+                                    <li><span class="info-k">적립금</span> <span class="info-v">180원 (2%)</span></li>
+                                    <li><span class="info-k">로스팅</span> <span class="info-v">2019.06.17</span></li>
+                                </ul>
+                                <button type="button" id="cart-btn" class="jackpot-cta-btn">🛒 장바구니 담기</button>
+                                <a href="#" id="view" class="detail-toggle-link" aria-expanded="false" aria-controls="detail">📖 상세 설명 보기 ▼</a>
+                            </div>
+                        </div>
+
+                        <div class="input-obvious-tips">
+                            <span class="tip-pill">🖼️ 작은 커피 사진 3종 중 하나를 클릭해 큰 사진 전환!</span>
+                            <span class="tip-pill">📖 [상세 설명 보기] 클릭으로 상세 정보 간단 펼침/접기!</span>
+                        </div>
+                    </div>
+
+                    <img src="./img/chibi_goblin_bunny.png" class="mascot-chibi chibi-right" alt="황금 고블린 요정 마스코트" data-parallax="0.03">
+                </div>
+
+                <!-- 상세 설명 보기 클릭 시 펼쳐지는 간단 상세 영역 (#detail) -->
+                <div id="detail" style="display: none;">
+                    <h2 class="detail-heading">📋 상품 상세 정보</h2>
+                    <ul class="detail-spec-grid">
+                        <li><strong>원산지</strong> : 에디오피아</li>
+                        <li><strong>지 역</strong> : 이르가체프 코체레</li>
+                        <li><strong>농 장</strong> : 게뎁</li>
+                        <li><strong>고 도</strong> : 1,950 ~ 2,000 m</li>
+                        <li><strong>품 종</strong> : 지역 토착종</li>
+                        <li><strong>가공법</strong> : 워시드</li>
+                    </ul>
+                    <div class="detail-notes">
+                        <div class="detail-note-card">
+                            <h3>Information</h3>
+                            <p>2차 세계대전 이후 설립된 게뎁 농장은 유기농 인증 농장으로 SCAA 인증 품질관리 실험실을 갖추고 스페셜티 커피를 생산합니다.</p>
+                        </div>
+                        <div class="detail-note-card">
+                            <h3>Flavor Note</h3>
+                            <p>은은하고 다채로운 꽃향, 망고, 다크 체리, 달달함이 입안 가득.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 실시간 상태 메시지 출력 배너 -->
+                <p id="message" role="status" aria-live="polite"></p>
+
+                <!-- 실시간 이미지 & 상세보기 텔레메트리 -->
+                <div class="status-telemetry-grid" aria-live="polite">
+                    <div class="telemetry-pill" id="img-pill">
+                        <span class="telemetry-label">현재 큰 그림</span>
+                        <span class="telemetry-value" id="img-status">coffee-pink.jpg (핑크)</span>
+                    </div>
+                    <div class="telemetry-pill" id="detail-pill">
+                        <span class="telemetry-label">상세 설명 보기</span>
+                        <span class="telemetry-value" id="detail-status">닫힘 (none)</span>
+                    </div>
+                </div>
+
+                <h3 class="section-ribbon code-ribbon">DOM 속성 변경 &amp; 상세보기 토글 핵심 코드</h3>
+                <pre class="code-showcase"><code>let bigPic = document.querySelector("#cup");
+let smallPics = document.querySelectorAll(".small");
+for (let i = 0; i &lt; smallPics.length; i++) {
+    smallPics[i].addEventListener("click", function () { showBig(this); });
+}
+function showBig(el) { bigPic.<span class="hl-blank">setAttribute("src", el.getAttribute("src"))</span>; }
+document.querySelector("#view").addEventListener("click", <span class="hl-blank">toggleDetail</span>);</code></pre>
+
+                <h3 class="section-ribbon log-ribbon">최근 DOM 동작 로그</h3>
+                <ul id="dom-log"></ul>
+            </div>
+        </section>
+
+        <!-- 3열: 우측 날개 (카르투슈 메달 + 체험 가이드 + 코믹 스티커) -->
+        <aside class="royal-right-wing">
+            <div class="right-top-showcase">
+                <img src="./img/goddess_crown_left.png" class="wing-sprite sprite-goddess-right" alt="축복의 여신" data-parallax="-0.025">
+                <div class="super-seal-badge">
+                    <div class="seal-inner">
+                        <span class="seal-sub">14WEEK HW2</span>
+                        <strong class="seal-main">100%<br>DOM</strong>
+                        <span class="seal-foot">SHOWBIG</span>
+                    </div>
+                </div>
+                <span class="comic-sticker sticker-cyan right-top-sticker">작은그림 ↔ 큰그림!!</span>
+            </div>
+
+            <div class="cartouche-stage">
+                <img src="./img/royal_cartouche_crest.svg" class="cartouche-bg-svg" alt="" aria-hidden="true">
+                <img src="./img/goblin_treasure_right.png" class="sprite-goblin-right" alt="보물상자 황금 고블린" data-parallax="-0.04">
+                <div class="quote-burst-card">
+                    “클릭 한 번에 <code>#cup</code> 이미지와<br><strong>상세 설명이 즉시 반응합니다!</strong>”
+                </div>
+            </div>
+
+            <div class="angled-guide-plaque">
+                <div class="guide-title">⚡ 상품 갤러리 체험 가이드 ⚡</div>
+                <ol class="guide-steps">
+                    <li>① 작은 <strong>핑크 · 블루 · 그레이</strong> 커피 클릭!</li>
+                    <li>② <strong>[상세 설명 보기]</strong> 클릭으로 상세 내용 확인!</li>
+                    <li>③ <strong>[장바구니 담기]</strong>와 상단 <strong>🧹 초기화</strong> 테스트!</li>
+                </ol>
+            </div>
+
+            <div class="sticker-cluster">
+                <span class="comic-sticker sticker-yellow tilt-left">핑크 · 블루 · 그레이!!</span>
+                <span class="comic-sticker sticker-pink tilt-right">큰 그림 즉시 교체!!</span>
+                <span class="comic-sticker sticker-cyan tilt-left">상세 설명 간단 출력!!</span>
+                <span class="comic-sticker sticker-lime tilt-right">setAttribute("src")!!</span>
+                <span class="comic-sticker sticker-red tilt-left">에디오피아 게뎁 9,000원!</span>
+                <span class="comic-sticker sticker-gold tilt-right">14주차 과제2 완성!!</span>
+            </div>
+        </aside>
+    </main>
+
+    <!-- 페이지 하단 명판 푸터 -->
+    <footer class="winged-footer-wrap">
+        <img src="./img/gold_wings_accent.svg" class="wings-bg-deco wings-footer" alt="" aria-hidden="true">
+        <div class="footer-box">
+            <div class="footer-nameplate">
+                <span>자바스크립트 14주차 과제2 (DOM showBig)</span>
+                <span>|</span>
+                <span>202214038 김이언</span>
+            </div>
+            <div class="footer-sub-badges">
+                <span>✔ 작은그림 클릭 → 큰그림 변경</span>
+                <span>✔ 상세보기 클릭 → 상세내용 토글</span>
+                <span>✔ 황금 고블린 &amp; 로열 골드 에디션</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 최상단(z-index: 1200) 잭팟 코인·폭죽 버스트 캔버스 -->
+    <canvas id="fx-burst-canvas" aria-hidden="true"></canvas>
+</body>
+
+</html>

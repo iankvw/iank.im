@@ -986,6 +986,231 @@
           "en": ""
         },
         "tags": []
+      },
+      {
+        "id": "IS00001-01.7",
+        "title": {
+          "ko": "4주차_tr",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/iankim_project/4week_tr.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.8",
+        "title": {
+          "ko": "5주차_if문과제",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/iankim_project/5week_if.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.9",
+        "title": {
+          "ko": "5주차_switch문과제",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/iankim_project/5week_switch.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.10",
+        "title": {
+          "ko": "6주차_for문과제",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/1016/6week_for_hw.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.11",
+        "title": {
+          "ko": "7주차_alert",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/iankim_project/7week_alert.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.12",
+        "title": {
+          "ko": "7주차_menu",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/iankim_project/7week_menu.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.13",
+        "title": {
+          "ko": "9주차_clock",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/9week_hw_st/clock.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.14",
+        "title": {
+          "ko": "9주차_slider",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/9week_hw_st/slider.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.15",
+        "title": {
+          "ko": "10주차_기념일계산",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/iankim_project/date_hw.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.16",
+        "title": {
+          "ko": "11주차_array",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/11week_hw/array_hw.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.17",
+        "title": {
+          "ko": "TRY-CATCH 여행 준비물 체크리스트",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/iankim_project/try_hw.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.18",
+        "title": {
+          "ko": "EVENT 마우스 이미지 확대 실습",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/iankim_project/13_event.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.19",
+        "title": {
+          "ko": "쇼핑몰_DOM",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/iankim_project/14week_st/14week_hw/acessDom.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.20",
+        "title": {
+          "ko": "ES6 CLASS 자동차 쇼룸",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/iankim_project/14week_hw1.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
+      },
+      {
+        "id": "IS00001-01.21",
+        "title": {
+          "ko": "DOM 상품 갤러리 & 상세보기",
+          "en": ""
+        },
+        "type": "",
+        "week": 0,
+        "filePath": "/archivefiles/javascript/iankim_project/14week_hw2_showBig.html",
+        "description": {
+          "ko": "",
+          "en": ""
+        },
+        "tags": []
       }
     ]
   },

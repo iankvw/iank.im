@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<button onclick="changeText(this)">클릭하세요!</button>
+<script>
+    function changeText(elem) {
+        elem.innerHTML = "OK!";
+    }
+</script>
+<button onclick="document.getElementById('show').innerHTML =  Date()">현재 시간은?</button>
+<p id="show"></p>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!-- forms 프로퍼티로 form>요소의 아이디 가져오기-->
+<form id="form_id1">
+    이름 : <input type="text" name="name" ><br>
+    <button>확인</button>
+</form> 
+<form id="form_id2">
+    이메일 : <input type="text" name="email"><br>
+    <button>확인</button>
+</form> 
+<p id="show1"></p>
+<script>
+    const x = document.forms[0].id;   
+    document.getElementById("show1").innerHTML = x;
+</script>
+<!-- forms 프로퍼티로 <input>요소값 가져오기-->
+ <form name="form1">
+    아이디 : <input type="text" name="id1"><br>
+    이름 : <input type="text" name="name1"><br>
+    비밀번호 : <input type="password" name="pass"><br>
+</form> 
+<button onclick="getInput()">확인</button>
+<p id="show2"></p>
+<script>
+    function getInput() {      
+        const x = document.forms["form1"];
+        let text = "";
+        for (let i=0; i<x.length; i++)
+            text += x.elements[i].value + "<br>";
+        
+        document.getElementById("show2").innerHTML = text;
+    }
+</script>
+</body>
+</html>

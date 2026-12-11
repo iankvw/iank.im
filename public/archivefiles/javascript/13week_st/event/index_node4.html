@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="box">
+        <p id="p1">단락1</p>
+        <p id="p2">단락2</p>
+        <p id="p3">단락3</p>
+    </div>
+            
+    <script>
+        const elem = document.createElement("p");
+        const text_node = document.createTextNode("새로운 단락!");    
+        elem.appendChild(text_node);
+    
+        const p1 = document.getElementById("p1");
+        document.getElementById("box").replaceChild(elem, p1);
+    </script>
+</body>
+</html>

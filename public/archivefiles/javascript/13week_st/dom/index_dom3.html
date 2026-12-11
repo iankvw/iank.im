@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<p id="p1">안녕하세요.</p>
+<button onclick="changeColor('red');">빨강</button>
+<button onclick="changeColor('blue');">파랑</button>
+<script>
+    function changeColor(new_color) {
+        const elem = document.getElementById("p1");
+        elem.style.color = new_color;
+    }
+</script>
+<div id="parent1">
+    <p>안녕1</p>
+    <p>안녕2</p>
+    <p>안녕3</p>
+    <p>안녕4</p>
+    <p>안녕5</p>
+</div>
+<p id="show"></p>
+<script>
+    const x1 = document.getElementById("parent1");
+    const y1 = x1.getElementsByTagName("p");
+    
+    y1[2].style.color = "red";
+</script>
+
+<div id="parent2">
+    <p>안녕1</p>
+    <p>안녕2</p>
+    <p class="a">안녕3</p>
+    <p class="a">안녕4</p>
+    <p class="a">안녕5</p>
+</div>
+<p id="show"></p>
+<script>
+    const x2 = document.getElementById("parent2");
+    const y2 = x2.getElementsByClassName("a");
+        
+    for (let i=0; i<y2.length; i++)
+        y2[i].style.color = "blue";
+</script>
+
+</script>
+</body>
+</html>
